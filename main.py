@@ -77,6 +77,17 @@ if __name__ == "__main__":
 
     # 加载配置项
     SETS = classRoot.osGet("LIB_INS", "conf").dict("biu_default")
+    port_env = os.environ.get("PORT")
+    if port_env:
+        host_value = str(SETS.get("sys", {}).get("host", "127.0.0.1:4001"))
+        if ":" in host_value:
+            host_part, _ = host_value.split(":", 1)
+        else:
+            host_part = host_value
+        if host_part in ("127.0.0.1", "localhost"):
+            host_part = "0.0.0.0"
+        SETS["sys"]["host"] = f"{host_part}:{port_env}"
+        SETS["sys"]["autoOpen"] = False
 
     # 调整日志等级
     if not SETS["sys"]["debug"]:
