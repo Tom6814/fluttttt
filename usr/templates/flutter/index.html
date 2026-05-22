@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base href="/static/flutter_web/">
+    <meta charset="UTF-8">
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Picsive Flutter">
+
+    <link rel="icon" type="image/png" href="favicon.png"/>
+    <link rel="manifest" href="manifest.json">
+    <title>Picsive</title>
+  </head>
+  <body>
+    <noscript>请启用 JavaScript</noscript>
+    <script>
+      (function () {
+        try {
+          var IntlObj = window.Intl;
+          if (!IntlObj || !IntlObj.Segmenter) return;
+          var p = IntlObj.Segmenter.prototype;
+          if (typeof p.adoptText === "function") return;
+          var TXT = "__dartText";
+          var BDR = "__dartBoundaries";
+          var IDX = "__dartBoundaryIndex";
+          p.adoptText = function (t) {
+            try {
+              this[TXT] = String(t || "");
+              var text = this[TXT];
+              var boundaries = [0];
+              var it = this.segment(text);
+              for (var seg of it) {
+                var end = (seg.index || 0) + (seg.segment ? seg.segment.length : 0);
+                if (boundaries[boundaries.length - 1] !== end) boundaries.push(end);
+              }
+              if (boundaries[boundaries.length - 1] !== text.length) boundaries.push(text.length);
+              this[BDR] = boundaries;
+              this[IDX] = 0;
+            } catch (e) {
+              this[BDR] = [0];
+              this[IDX] = 0;
+            }
+          };
+          p.first = function () {
+            this[IDX] = 0;
+            var b = this[BDR];
+            return b && b.length ? b[0] : 0;
+          };
+          p.next = function () {
+            var b = this[BDR];
+            if (!b || !b.length) return -1;
+            var i = (this[IDX] || 0) + 1;
+            if (i >= b.length) {
+              this[IDX] = b.length;
+              return -1;
+            }
+            this[IDX] = i;
+            return b[i];
+          };
+          p.current = function () {
+            var b = this[BDR];
+            if (!b || !b.length) return 0;
+            var i = this[IDX] || 0;
+            if (i < 0) i = 0;
+            if (i >= b.length) return b[b.length - 1];
+            return b[i];
+          };
+        } catch (e) {}
+      })();
+    </script>
+    <script src="flutter_bootstrap.js?v=16" async></script>
+  </body>
+</html>

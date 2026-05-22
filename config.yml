@@ -1,0 +1,6 @@
+biu.download.deterPaths: true
+biu.download.saveURI: '{ROOTPATH}/downloads/{date_today}/'
+sys.adminPassword: ''
+sys.host: 127.0.0.1:4002
+sys.language: ''
+sys.proxy: ''
